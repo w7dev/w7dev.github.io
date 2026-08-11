@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>软件分享</title>
+  <meta name="description" content="GitHub Pages" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --bg-soft: #11161f;
+      --card: rgba(16, 20, 29, 0.66);
+      --card-strong: rgba(20, 25, 36, 0.9);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f4f7fb;
+      --muted: rgba(244, 247, 251, 0.72);
+      --accent: #58d7ff;
+      --accent-2: #68f0c0;
+      --accent-3: #ffb36a;
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(88, 215, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 84% 16%, rgba(104, 240, 192, 0.12), transparent 24%),
+        radial-gradient(circle at 75% 82%, rgba(255, 179, 106, 0.13), transparent 30%),
+        linear-gradient(180deg, #06070b 0%, #0a0d13 45%, #090b10 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg: #f3f6fb;
+      --bg-soft: #eaf0f8;
+      --card: rgba(255, 255, 255, 0.74);
+      --card-strong: rgba(255, 255, 255, 0.92);
+      --line: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: rgba(15, 23, 42, 0.68);
+      --shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(88, 215, 255, 0.22), transparent 26%),
+        radial-gradient(circle at 84% 16%, rgba(104, 240, 192, 0.18), transparent 23%),
+        radial-gradient(circle at 75% 82%, rgba(255, 179, 106, 0.20), transparent 28%),
+        linear-gradient(180deg, #f7f9fc 0%, #eef3fa 44%, #edf1f7 100%);
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(84px);
+      opacity: 0.8;
+      animation: drift 26s ease-in-out infinite alternate;
+    }
+
+    .orb.one { width: 36vw; height: 36vw; left: -8vw; top: -10vw; background: rgba(88, 215, 255, 0.24); }
+    .orb.two { width: 42vw; height: 42vw; right: -12vw; top: 6vw; background: rgba(104, 240, 192, 0.16); animation-duration: 30s; }
+    .orb.three { width: 34vw; height: 34vw; right: 8vw; bottom: -12vw; background: rgba(255, 179, 106, 0.14); animation-duration: 32s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(88, 215, 255, 0.25), rgba(104, 240, 192, 0.24));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(28px) saturate(170%);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .status i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3ee28a;
+      box-shadow: 0 0 0 6px rgba(62, 226, 138, 0.12);
+      display: inline-block;
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(28px) saturate(170%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      backdrop-filter: blur(30px) saturate(180%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 215, 255, 0.22), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-stack {
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: clamp(30px, 4vw, 50px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      max-width: 12ch;
+      margin-bottom: 14px;
+    }
+
+    .lede {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .meta-item {
+      padding: 14px 14px 13px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(88, 215, 255, 0.96), rgba(104, 240, 192, 0.92));
+      color: #06131b;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 12px;
+      padding: 0 2px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .software-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .software-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .software-head > div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .software-head h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .software-head p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      word-break: break-all;
+    }
+
+    .linkline {
+      word-break: break-all;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .open-link {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      white-space: nowrap;
+      min-width: 82px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(88, 215, 255, 0.9), rgba(104, 240, 192, 0.86));
+      color: #06131b;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .support-line {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .support-line strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .support-line .platform {
+      font-style: normal;
+      color: var(--text);
+    }
+
+    .soft-spec {
+      display: grid;
+      gap: 8px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .spec-label {
+      min-width: 40px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-tags .tag {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .soft-actions {
+      display: none;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .source-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .source-row strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .source-row code {
+      display: block;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      word-break: break-all;
+      background: transparent;
+    }
+
+    .copy-btn {
+      white-space: nowrap;
+    }
+
+    .copy-btn.copied {
+      background: rgba(62, 226, 138, 0.16);
+      border-color: rgba(62, 226, 138, 0.28);
+    }
+
+    .category-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: -4px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .link-item {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .link-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .link-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+    }
+
+    .notice {
+      padding: 18px 18px 14px;
+      margin-bottom: 16px;
+    }
+
+    .notice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .notice-head h3 {
+      font-size: 15px;
+    }
+
+    .notice-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .notice-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 0 5px rgba(255, 179, 106, 0.13);
+      flex: 0 0 auto;
+    }
+
+    footer {
+      padding: 4px 2px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 860px) {
+      .grid,
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .status {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-main {
+        padding: 22px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: min(100% - 20px, 1120px);
+        padding-top: 12px;
+      }
+
+      .brand h1 {
+        font-size: 16px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">GH</div>
+        <div>
+          <h1>w7dev.github.io</h1>
+          <p>GitHub Pages</p>
+        </div>
+      </div>
+
+      <!-- <div class="status"><i></i> 页面已部署，可直接访问</div> -->
+
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换主题" aria-pressed="false">
+        <span id="themeIcon">☾</span>
+      </button>
+    </div>
+
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="hero-stack">
+          <div class="eyebrow">影视 · 直播 · 音乐 · 漫画</div>
+          <div class="title">软件分享</div>
+          <p class="lede">
+            本页面整理了影视、直播、音乐、漫画相关的开源软件，常用接口在页面下方，按需自取~
+          </p>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>软件收录</strong>
+              <span>影视、直播、音乐、漫画和软件分享。</span>
+            </div>
+            <div class="meta-item">
+              <strong>接口源收录</strong>
+              <span>常用软件源单独列出，复制就能直接用。</span>
+            </div>
+            <div class="meta-item">
+              <strong>使用方式</strong>
+              <span>打开对应的项目的release获取对应系统的安卓包即可。</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/w7dev" target="_blank" rel="noopener">
+              <span>查看主页</span>
+            </a>
+            <a class="btn btn-secondary" href="#notice">
+              <span>查看公告</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>影视软件</h2>
+      <span>点击按钮前往项目页</span>
+    </div>
+    <div class="software-grid">
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>TVBox白壳（原版风格）</h3>
+          <p class="linkline">https://github.com/q215613905/TVBoxOS</p>
+          </div>
+          <a class="open-link" href="https://github.com/q215613905/TVBoxOS" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 4.4+</span>（armeabi-v7a/arm32、arm64-v8a）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>TVBox黑壳（UI重做）</h3>
+          <p class="linkline">https://github.com/takagen99/Box</p>
+          </div>
+          <a class="open-link" href="https://github.com/takagen99/Box" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 5.0+</span>（armeabi-v7a/arm32、arm64-v8a）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>FongMi影视（TVBox增强）</h3>
+          <p class="linkline">https://github.com/FongMi/TV</p>
+          </div>
+          <a class="open-link" href="https://github.com/FongMi/TV" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 7.0+</span>（armeabi-v7a/arm32、arm64-v8a）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>WebHomeTV（基于 FongMi）</h3>
+          <p class="linkline">https://github.com/fish2018/webhtv</p>
+          </div>
+          <a class="open-link" href="https://github.com/fish2018/webhtv" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 7.0+</span>（armeabi-v7a/arm32、arm64-v8a）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>抖音 TV 版</h3>
+          <p class="linkline">https://github.com/mytv-android/myDV</p>
+          </div>
+          <a class="open-link" href="https://github.com/mytv-android/myDV" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android</span></p>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <h2>直播软件</h2>
+      <span>更适合电视和盒子</span>
+    </div>
+    <div class="software-grid">
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>VsTV（轻量 / 秒开）</h3>
+          <p class="linkline">https://github.com/vesaaa/vstv</p>
+          </div>
+          <a class="open-link" href="https://github.com/vesaaa/vstv" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 5.0+</span>（armeabi-v7a/arm32、arm64-v8a、x86）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>电视直播（功能多 / 支持广）</h3>
+          <p class="linkline">https://github.com/mytv-android/mytv-android</p>
+          </div>
+          <a class="open-link" href="https://github.com/mytv-android/mytv-android" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 6.0+</span>（armeabi-v7a/arm32、arm64-v8a、x86）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>纯粹直播</h3>
+          <p class="linkline">https://github.com/liuchuancong/pure_live</p>
+          </div>
+          <a class="open-link" href="https://github.com/liuchuancong/pure_live" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 6.0+</span>（armeabi-v7a/arm32、arm64-v8a、x86）、<span class="platform">Windows</span>、<span class="platform">macOS 10.15+</span></p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>源匣</h3>
+          <p class="linkline">https://github.com/CGG888/SrcBox</p>
+          </div>
+          <a class="open-link" href="https://github.com/CGG888/SrcBox" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Windows</span></p>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <h2>其他软件</h2>
+      <span>音乐、漫画、软件分享</span>
+    </div>
+    <div class="software-grid">
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>MusicFree</h3>
+          <p class="linkline">https://github.com/maotoumao/MusicFree</p>
+          </div>
+          <a class="open-link" href="https://github.com/maotoumao/MusicFree" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 7.0+</span>（armeabi-v7a/arm32、arm64-v8a、x86）、<span class="platform">Windows</span>、<span class="platform">macOS</span></p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>洛雪音乐</h3>
+          <p class="linkline">https://github.com/lyswhut/lx-music-mobile</p>
+          </div>
+          <a class="open-link" href="https://github.com/lyswhut/lx-music-mobile" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android 5.0+</span>（armeabi-v7a/arm32、arm64-v8a、x86）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>青听音乐</h3>
+          <p class="linkline">https://github.com/kejichangqing/QingMusic</p>
+          </div>
+          <a class="open-link" href="https://github.com/kejichangqing/QingMusic" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android</span>（armeabi-v7a/arm32、arm64-v8a、x86）</p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>VeneraX 漫画</h3>
+          <p class="linkline">https://github.com/Kyosee/VeneraX</p>
+          </div>
+          <a class="open-link" href="https://github.com/Kyosee/VeneraX" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong><span class="platform">Android</span>（armeabi-v7a/arm32、arm64-v8a、x86）、<span class="platform">iOS</span>、<span class="platform">Windows</span>、<span class="platform">macOS</span>、<span class="platform">Linux</span></p>
+      </article>
+      <article class="software-card">
+        <div class="software-head">
+          <div>
+          <h3>软件合集</h3>
+          <p class="linkline">https://github.com/youhunwl/TVAPP</p>
+          </div>
+          <a class="open-link" href="https://github.com/youhunwl/TVAPP" target="_blank" rel="noopener">打开项目</a>
+        </div>
+        <p class="support-line"><strong>系统：</strong>资源合集</p>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <h2>接口 / 源</h2>
+      <span>支持一键复制</span>
+    </div>
+    <p class="category-note">点击“复制”即可把对应地址放进剪贴板。</p>
+    <div class="source-list">
+      <div class="source-row">
+        <div>
+          <strong>裤佬 TVBox</strong>
+          <code data-copy-text="https://gh-proxy.org/https://raw.githubusercontent.com/Jsnzkpg/Jsnzkpg/Jsnzkpg/Jsnzkpg">https://gh-proxy.org/https://raw.githubusercontent.com/Jsnzkpg/Jsnzkpg/Jsnzkpg/Jsnzkpg</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+      <div class="source-row">
+        <div>
+          <strong>裤佬直播</strong>
+          <code data-copy-text="https://live.445569.xyz/live.m3u">https://live.445569.xyz/live.m3u</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+      <div class="source-row">
+        <div>
+          <strong>MusicFree 源</strong>
+          <code data-copy-text="https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json">https://raw.gitcode.com/maotoumao/MusicFreePlugins/raw/master/plugins.json</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+      <div class="source-row">
+        <div>
+          <strong>洛雪音乐源</strong>
+          <code data-copy-text="https://dogpan.com/f/KOyDi4/%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90.js">https://dogpan.com/f/KOyDi4/%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90.js</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+      <div class="source-row">
+        <div>
+          <strong>青听音乐源</strong>
+          <code data-copy-text="https://13413.kstore.vip/QingMusic/music.json">https://13413.kstore.vip/QingMusic/music.json</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+      <div class="source-row">
+        <div>
+          <strong>Venera 漫画源</strong>
+          <code data-copy-text="https://github.com/VComic-org/venera-comic-source">https://github.com/VComic-org/venera-comic-source</code>
+        </div>
+        <button class="copy-btn" type="button" data-copy>复制</button>
+      </div>
+    </div>
+
+    <section id="notice" class="panel notice">
+      <div class="notice-head">
+        <h3>公告</h3>
+        <span style="color: var(--muted); font-size: 12px;">2026-08-11</span>
+      </div>
+      <div class="notice-list">
+        <div class="notice-row">
+          <span class="dot"></span>
+          <span>软件分类已经整理好，按需自取~</span>
+        </div>
+        <div class="notice-row">
+          <span class="dot" style="background: var(--accent); box-shadow: 0 0 0 5px rgba(88, 215, 255, 0.12);"></span>
+          <span>接口区带一键复制，适合直接在手机上收录和转发。</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Copyright &copy; <span id="year"></span> xxxx.github.io</div>
+      <div>Built for GitHub Pages</div>
+    </footer>
+  </main>
+
+  <script>
+    const body = document.body;
+    const btn = document.getElementById("themeBtn");
+    const icon = document.getElementById("themeIcon");
+    const year = document.getElementById("year");
+    const copyButtons = document.querySelectorAll("[data-copy]");
+
+    year.textContent = new Date().getFullYear();
+
+    const savedTheme = localStorage.getItem("homepage-theme");
+    const systemPrefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    const startLight = savedTheme ? savedTheme === "light" : systemPrefersLight;
+
+    function applyTheme(light) {
+      body.classList.toggle("light", light);
+      body.classList.toggle("dark", !light);
+      btn.setAttribute("aria-pressed", String(light));
+      icon.textContent = light ? "\u263C" : "\u263E";
+      localStorage.setItem("homepage-theme", light ? "light" : "dark");
+    }
+
+    applyTheme(startLight);
+    btn.addEventListener("click", () => {
+      applyTheme(!body.classList.contains("light"));
+    });
+
+    async function copyText(text, button) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        const original = button.textContent;
+        button.textContent = "已复制";
+        button.classList.add("copied");
+        setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove("copied");
+        }, 1400);
+      } catch (err) {
+        alert("复制失败，请手动选择链接。");
+      }
+    }
+
+    copyButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const code = button.parentElement.querySelector("[data-copy-text]");
+        copyText(code?.dataset.copyText || code?.textContent || "", button);
+      });
+    });
+  </script>
+</body>
+</html>
+
+
